@@ -61,8 +61,8 @@ function getSvgIconsFromDir(dirPath, synonyms = {}) {
 }
 const iconSelector = ({ strapi }) => ({
   async getIcons(ctx) {
-    const subDir = strapi.config.get("plugin.icons-field.publicPath", "icons");
-    const synonymsFile = strapi.config.get("plugin.icons-field.synonymsFile", DEFAULT_SYNONYMS_FILE);
+    const subDir = strapi.config.get("plugin::icons-field.publicPath", "icons");
+    const synonymsFile = strapi.config.get("plugin::icons-field.synonymsFile", DEFAULT_SYNONYMS_FILE);
     const publicDir = path__default.default.join(strapi.dirs.static.public, subDir);
     const selection = ctx?.query?.selection;
     const rootSynonyms = loadSynonyms(publicDir, synonymsFile);
